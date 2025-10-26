@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="flexbox.css">
+</head>
+<body>
+    <div class="wrapper">
+        <h4>About</h4>
+        <p>Flexbox, or CSS Flexible Box Layout, is a powerful layout module in CSS that provides an efficient way to arrange, align, and distribute space among items in a container, even when their size is unknown or dynamic. It's particularly useful for designing complex and responsive layouts.</p>
+        <p>Flexbox gives you powerful control over how items are positioned and sized along the main axis (determined by flex-direction). You can easily align, distribute space, and reorder items along this axis.</p>
+        <p>Flexbox is optimized for one-dimensional layouts.</p>
+    </div>
+
+    <div class="wrapper">
+        <h4>Display</h4>
+        <pre>
+        .outer {
+            display: flex; // inline-flex
+        }
+        </pre>
+        <div class="outer">
+            <div class="box">1</div>
+            <div class="box">2</div>
+        </div>
+        <p><b>display: flex:</b> This makes the element a block-level flex container.  A block-level element takes up the full width available and starts on a new line. Other elements appear above and below it.</p>
+        <p><b>display: inline-flex:</b> This makes the element an inline-level flex container. An inline-level element only takes up as much width as necessary to contain its content, and it flows within a line of text, similar to how an img or span element works.  Other elements can appear to its left and right on the same line.</p>
+    </div>
+
+    <div class="wrapper">
+        <h4>Order</h4>
+        <pre>
+        .item1 {
+            order: 2;
+        }
+        .item2 {
+            order: 1;
+        }
+        .item3 {
+            order: 3;
+        }
+        </pre>
+        <div class="outer">
+            <div class="box item1">1</div>
+            <div class="box item2">2</div>
+            <div class="box item3">3</div>
+        </div>
+        <p>The <b>order</b> property controls the order in which they appear in the flex container.</p>
+        <p>By default, all flex items have order: 0. Items with higher order values are placed later in the flex container.</p>
+    </div>
+
+    <div class="wrapper">
+        <h4>flex-direction</h4>
+        <pre>
+    .container {
+        flex-direction: row | row-reverse | column | column-reverse;
+    }
+        </pre>
+        <div class="outer direction-row">
+            <div class="box">1</div>
+            <div class="box">2</div>
+            <div class="box">3</div>
+        </div>
+        <div class="outer direction-row-reverse">
+            <div class="box">1</div>
+            <div class="box">2</div>
+            <div class="box">3</div>
+        </div>
+        <div class="outer direction-column">
+            <div class="box">1</div>
+            <div class="box">2</div>
+            <div class="box">3</div>
+        </div>
+        <div class="outer direction-column-reverse">
+            <div class="box">1</div>
+            <div class="box">2</div>
+            <div class="box">3</div>
+        </div>
+        <p>Flexbox is (aside from optional wrapping) a single-direction layout concept. Think of flex items as primarily laying out either in horizontal rows or vertical columns.</p>
+        <ul>
+            <li>row (default): left to right in ltr; right to left in rtl</li>
+            <li>row-reverse: right to left in ltr; left to right in rtl</li>
+            <li>column: same as row but top to bottom</li>
+            <li>column-reverse: same as row-reverse but bottom to top</li>
+        </ul>
+    </div>
+
+    <div class="wrapper">
+        <h4>flex-grow</h4>
+        <pre>
+        .grow1 {
+            flex-grow: 1;
+        }
+        .grow2 {
+            flex-grow: 3;
+        }
+        .grow3 {
+            flex-grow: 1;
+        }
+        </pre>
+        <div class="outer">
+            <div class="box grow1">1</div>
+            <div class="box grow2">2</div>
+            <div class="box grow3">3</div>
+        </div>
+        <p>This defines the ability for a flex item to grow if necessary. It accepts a unitless value that serves as a proportion. It dictates what amount of the available space inside the flex container the item should take up.</p>
+        <p>If all items have flex-grow set to 1, the remaining space in the container will be distributed equally to all children. If one of the children has a value of 2, that child would take up twice as much of the space as either one of the others (or it will try, at least).</p>
+    </div>
+
+    <div class="wrapper">
+        <h4>flex-wrap</h4>
+        <pre>
+        .container {
+            flex-wrap: nowrap | wrap | wrap-reverse;
+        }
+        </pre>
+        <span class="outer-label">nowrap</span>
+        <div class="outer limit-w-200 flex-nowrap">
+            <div class="box">1</div>
+            <div class="box">2</div>
+            <div class="box">3</div>
+            <div class="box">4</div>
+            <div class="box">5</div>
+        </div>
+        <span class="outer-label">wrap</span>
+        <div class="outer limit-w-200 flex-wrap">
+            <div class="box">1</div>
+            <div class="box">2</div>
+            <div class="box">3</div>
+            <div class="box">4</div>
+            <div class="box">5</div>
+        </div>
+        <span class="outer-label">wrap-reverse</span>
+        <div class="outer limit-w-200 flex-wrap-reverse">
+            <div class="box">1</div>
+            <div class="box">2</div>
+            <div class="box">3</div>
+            <div class="box">4</div>
+            <div class="box">5</div>
+        </div>
+        <p>By default, flex items will all try to fit onto one line.</p>
+        <ul>
+            <li>nowrap (default): all flex items will be on one line</li>
+            <li>wrap: flex items will wrap onto multiple lines, from top to bottom.</li>
+            <li>wrap-reverse: flex items will wrap onto multiple lines from bottom to top.</li>
+        </ul>
+    </div>
+
+    <div class="wrapper">
+        <h4>flex-shrink</h4>
+        <pre>
+        .box1 {
+            flex-shrink: 1;
+            flex-basis: 150px;
+        }
+        .box2 {
+            flex-shrink: 2;
+            flex-basis: 150px;
+        }
+        </pre>
+        <div class="outer limit-w-200">
+            <div class="box sh1">1</div>
+            <div class="box sh2">2</div>
+        </div>
+        <p>property in CSS flexbox determines how much a flex item will shrink relative to the other flex items in the container when there isn't enough space to fit all items at their preferred sizes (defined by flex-basis or their content size). It essentially defines the shrinking "factor" of a flex item.</p>
+
+    </div>
+
+    <div class="wrapper">
+        <h4>flex-basis</h4>
+        <pre>
+        .basis1 {
+            flex-basis: 100%;
+        }
+        .basis2 {
+            flex-basis: 200%;
+        }
+        </pre>
+        <div class="outer">
+            <div class="box basis1">1</div>
+            <div class="box basis2">2</div>
+        </div>
+        <p>This defines the default size of an element before the remaining space is distributed. It can be a length (e.g. 20%, 5rem, etc.) or a keyword.</p>
+        <p>The key difference between width and flex-basis within a flex container is how they interact with the flexbox layout algorithm. While both can define the initial size of a flex item, flex-basis has a higher priority and plays a more central role in determining how space is distributed among the items.</p>
+        <ul>
+            <li>Flexbox-specific property that defines the initial main size of a flex item before any extra space is distributed (via flex-grow) or shrinkage occurs (via flex-shrink). It's the preferred initial size.</li>
+            <li>flex-basis overrides the width property if both are specified (and flex-basis is not set to auto).</li>
+            <li>A value of auto for flex-basis tells the browser to look at the width property (if set) or the content size to determine the initial main size. If width isn't set, the content's intrinsic size is used.</li>
+            <li>flex-basis is central to the flexbox layout algorithm; flex-grow and flex-shrink use it as the starting point for distributing space.</li>
+        </ul>
+    </div>
+
+    <div class="wrapper">
+        <h4>flex-flow</h4>
+        <pre>
+        .container {
+            flex-flow: column wrap;
+        }
+        </pre>
+        <p>This is a shorthand for the flex-direction and flex-wrap properties, which together define the flex container’s main and cross axes. The default value is row nowrap.</p>
+    </div>
+
+    <div class="wrapper">
+        <h4>justify-content</h4>
+        <pre>
+        .container {
+            justify-content: flex-start | flex-end | center
+            | space-between | space-around | space-evenly
+            | start | end | left | right ... + safe | unsafe;
+        }
+        </pre>
+        <span class="outer-label">flex-start</span>
+        <div class="outer justify-flex-start">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">flex-end</span>
+        <div class="outer justify-flex-end">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">center</span>
+        <div class="outer justify-center">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">space-between</span>
+        <div class="outer justify-space-between">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">space-around</span>
+        <div class="outer justify-space-around">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">space-evenly</span>
+        <div class="outer justify-space-evenly">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <p>The difference between <i>justify-content: start</i> and <i>justify-content: flex-start</i> in CSS flexbox is subtle but important for understanding cross-browser compatibility and how flexbox has evolved.
+           In most modern browsers, they behave identically. However, the key difference lies in their handling of writing modes (like right-to-left languages) and browser compatibility, particularly with older browser versions.</p>
+    </div>
+
+    <div class="wrapper">
+        <h4>Flex</h4>
+        <pre>
+    .item {
+        flex: none | [<'flex-grow'> <'flex-shrink'>? || <'flex-basis'>]
+    }
+        </pre>
+        <p>It is recommended that you use this shorthand property rather than set the individual properties. The shorthand sets the other values intelligently.</p>
+    </div>
+
+    <div class="wrapper">
+        <h4>align-self</h4>
+        <pre>
+        .item {
+            align-self: auto | flex-start | flex-end | center
+            | baseline | stretch;
+        }
+        </pre>
+        <div class="outer limit-h-100">
+            <div class="box align-self-flex-end">flex-end</div>
+            <div class="box align-self-flex-start">flex-start</div>
+            <div class="box align-self-center">center</div>
+            <div class="box">default</div>
+        </div>
+        <p>Please see the align-items explanation to understand the available values.</p>
+    </div>
+
+    <div class="wrapper">
+        <h4>align-items</h4>
+        <pre>
+    .container {
+        align-items: stretch | flex-start | flex-end | center
+        | baseline | first baseline | last baseline | start | end
+        | self-start | self-end + ... safe | unsafe;
+    }
+        </pre>
+        <label class="outer-label">flex-start</label>
+        <div class="outer limit-h-100 align-items-flex-start">
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <label class="outer-label">flex-end</label>
+        <div class="outer limit-h-100 align-items-flex-end">
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <label class="outer-label">center</label>
+        <div class="outer limit-h-100 align-items-center">
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <label class="outer-label">stretch</label>
+        <div class="outer limit-h-100 align-items-stretch">
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <label class="outer-label">baseline</label>
+        <div class="outer limit-h-100 align-items-baseline">
+            <div class="box">1</div>
+            <div class="box">2</div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <h4>align-content</h4>
+        <pre>
+    .container {
+        align-content: flex-start | flex-end | center | space-between
+        | space-around | space-evenly | stretch | start | end
+        | baseline | first baseline | last baseline + ... safe | unsafe;
+    }
+        </pre>
+        <span class="outer-label">flex-start</span>
+        <div class="outer limit-container-size align-content-flex-start">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">flex-end</span>
+        <div class="outer limit-container-size align-content-flex-end">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">center</span>
+        <div class="outer limit-container-size align-content-center">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">stretch</span>
+        <div class="outer limit-container-size align-content-stretch">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">space-between</span>
+        <div class="outer limit-container-size align-content-space-between">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">space-around</span>
+        <div class="outer limit-container-size align-content-space-around">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">space-evenly</span>
+        <div class="outer limit-container-size align-content-space-evenly">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <p>This property only takes effect on multi-line flexible containers, where flex-wrap is set to either wrap or wrap-reverse).</p>
+    </div>
+
+    <div class="wrapper">
+        <h4>gap, row-gap, column-gap</h4>
+        <pre>
+            .outer {
+                gap: 20px;
+            }
+        </pre>
+        <span class="outer-label">gap</span>
+        <div class="outer gap1">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">gap</span>
+        <div class="outer gap1 limit-w-200 flex-wrap">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">row-gap: 20px</span>
+        <div class="outer row-gap limit-w-200 flex-wrap">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">column-gap: 20px</span>
+        <div class="outer column-gap limit-w-200 flex-wrap">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <span class="outer-label">gap: 10px 20px</span>
+        <div class="outer gap4 limit-w-200 flex-wrap">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <ul>
+            <li>A single value sets both row-gap and column-gap by the same value.</li>
+            <li>When two values are used, the first sets the row-gap and the second sets the column-gap.</li>
+        </ul>
+    </div>
+</body>
+</html>

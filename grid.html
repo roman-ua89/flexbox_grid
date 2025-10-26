@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="grid.css">
+</head>
+<body>
+<!-- https://www.youtube.com/watch?v=JYfiaSKeYhE -->
+
+    <div class="wrapper">
+        <h4>display</h4>
+        <pre>
+        .container {
+            display: grid | inline-grid;
+        }
+        </pre>
+    </div>
+
+    <div class="wrapper">
+        <h4>grid-template-columns<br />
+            grid-template-rows</h4>
+        <pre>
+            .container {
+                grid-template-columns: 1fr 1fr;
+                /* e.g.
+                    1fr 1fr
+                    minmax(10px, 1fr) 3fr
+                    repeat(5, 1fr)
+                    50px auto 100px 1fr
+                */
+                grid-template-rows: 50px 50px;
+                /* e.g.
+                    min-content 1fr min-content
+                    100px 1fr max-content
+                */
+            }
+        </pre>
+        <div class="container example1">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+        </div>
+        <pre>
+.item {
+    grid-template-columns: [first] 40px [second] 80px [third] 120px;
+    grid-template-rows: [row-first] 40px [row-second] 80px [row-third] 120px;
+}
+        </pre>
+        <div class="container example2">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+            <div class="item">7</div>
+            <div class="item">8</div>
+            <div class="item">9</div>
+        </div>
+        <p>Note that a line can have more than one name.</p>
+        <pre>
+        .item {
+            grid-template-columns: repeat(3, 60px);
+            grid-template-rows: repeat(3, 60px [col-start]);
+        }
+        </pre>
+        <div class="container example3">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+        <pre>
+            grid-column-start: col-start 2; ???
+        </pre>
+    </div>
+
+    <div class="wrapper">
+        <h4>grid-template-areas</h4>
+        <p>Defines a grid template by referencing the names of the grid areas which are specified with the grid-area property. Repeating the name of a grid area causes the content to span those cells. A period signifies an empty cell. The syntax itself provides a visualization of the structure of the grid.</p>
+        <pre>
+            .container {
+                grid-template-areas:
+                "grid-area-name | . | none | ..."
+                "...";
+            }
+        </pre>
+        <pre>
+            .item-a {
+                grid-area: header;
+            }
+            .item-b {
+                grid-area: main;
+                min-height: 200px;
+            }
+            .item-c {
+                grid-area: sidebar;
+            }
+            .item-d {
+                grid-area: footer;
+            }
+            .container {
+                grid-template-columns: repeat(4, 100px);
+                grid-template-rows: auto;
+                grid-template-areas:
+                "header header header header"
+                "main main . sidebar"
+                "footer footer footer footer";
+            }
+        </pre>
+        <div class="container example4">
+            <div class="item item-a">header (a)</div>
+            <div class="item item-b">main (b)</div>
+            <div class="item item-c">sidebar (c)</div>
+            <div class="item item-d">footer (d)</div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <h4>grid-template</h4>
+        <p>A shorthand for setting <i>grid-template-rows</i>, <i>grid-template-columns</i>, and <i>grid-template-areas</i> in a single declaration.</p>
+        <pre>
+    .container {
+        grid-template: none | grid-template-rows / grid-template-columns;
+    }
+        </pre>
+        <pre>
+        .container {
+          grid-template:
+            [row1-start] "header header header" 25px [row1-end]
+            [row2-start] "footer footer footer" 25px [row2-end]
+            / auto 50px auto;
+        }
+        </pre>
+        <p><i>That’s equivalent to this:</i></p>
+        <pre>
+.container {
+      grid-template-rows: [row1-start] 25px [row1-end row2-start] 25px [row2-end];
+      grid-template-columns: auto 50px auto;
+      grid-template-areas:
+        "header header header"
+        "footer footer footer";
+}
+        </pre>
+    </div>
+
+    <div class="wrapper">
+        <h4>column-gap<br />
+            row-gap<br />
+            grid-column-gap<br />
+            grid-row-gap</h4>
+        <p>The <b>grid-</b> prefix will be removed and grid-column-gap and grid-row-gap renamed to column-gap and row-gap.</p>
+        <pre>
+        .container {
+            grid-template-columns: repeat(3, 50px);
+            grid-template-rows: repeat(3, 50px);
+            column-gap: 20px;
+            row-gap: 40px;
+        }
+        </pre>
+        <div class="container example5">
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <h4>gap <br /> grid-gap</h4>
+        <p>The <b>grid-</b> prefix is deprecated</p>
+        <pre>
+        .container {
+            /* standard */
+            gap: grid-row-gap grid-column-gap;
+
+            /* old */
+            grid-gap: grid-row-gap grid-column-gap;
+        }
+        </pre>
+    </div>
+
+    <div class="wrapper">
+        <h4>justify-items</h4>
+        <pre>
+        .container {
+            justify-items: start | end | center | stretch;
+        }
+        </pre>
+        <span class="container-label">start</span>
+        <div class="container justify-items-start">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+        </div>
+        <span class="container-label">end</span>
+        <div class="container justify-items-end">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+        </div>
+        <span class="container-label">center</span>
+        <div class="container justify-items-center">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+        </div>
+        <span class="container-label">stretch</span>
+        <div class="container justify-items-stretch">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <h4>align-items (stretch is default)</h4>
+        <pre>
+        .container {
+            align-items: start | end | center | stretch;
+        }
+        </pre>
+        <span class="container-label">start</span>
+        <div class="container align-items-start">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+        </div>
+        <span class="container-label">end</span>
+        <div class="container align-items-end">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+        </div>
+        <span class="container-label">center</span>
+        <div class="container align-items-center">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+        </div>
+        <span class="container-label">stretch</span>
+        <div class="container align-items-stretch">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <h4>place-items</h4>
+        <p><i>place-items</i> sets both the <i>align-items</i> and <i>justify-items</i> properties in a single declaration.</p>
+        <pre>
+        .center {
+            display: grid;
+            place-items: center;
+        }
+        </pre>
+    </div>
+
+    <div class="wrapper">
+        <h4>justify-content</h4>
+        <pre>
+        .container {
+            justify-content: start | end | center | stretch
+            | space-around | space-between | space-evenly;
+        }
+        </pre>
+        <span class="container-label">start</span>
+        <div class="container justify-content justify-content-start">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+
+        <span class="container-label">end</span>
+        <div class="container justify-content justify-content-end">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+
+        <span class="container-label">center</span>
+        <div class="container justify-content justify-content-center">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+
+        <span class="container-label">stretch</span>
+        <div class="container justify-content justify-content-stretch">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+
+        <span class="container-label">space-around</span>
+        <div class="container justify-content justify-content-space-around">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+
+        <span class="container-label">space-between</span>
+        <div class="container justify-content justify-content-space-between">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+
+        <span class="container-label">space-evenly</span>
+        <div class="container justify-content justify-content-space-evenly">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <h4>align-content</h4>
+        <pre>
+        .container {
+            align-content: start | end | center | stretch
+            | space-around | space-between | space-evenly;
+        }
+        </pre>
+        <span class="container-label">start</span>
+        <div class="container align-content align-content-start">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+
+        <span class="container-label">end</span>
+        <div class="container align-content align-content-end">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+
+        <span class="container-label">center</span>
+        <div class="container align-content align-content-center">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+
+        <span class="container-label">stretch</span>
+        <div class="container align-content align-content-stretch">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+
+        <span class="container-label">space-around</span>
+        <div class="container align-content align-content-space-around">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+
+        <span class="container-label">space-between</span>
+        <div class="container align-content align-content-space-between">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+
+        <span class="container-label">space-evenly</span>
+        <div class="container align-content align-content-space-evenly">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <h4>place-content</h4>
+        <p><i>place-content</i> sets both the <i>align-content</i> and <i>justify-content</i> properties in a single declaration.</p>
+        <pre>
+        .container {
+            place-content: align-content / justify-content;
+        }
+        </pre>
+        <div class="container">
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <h4>grid-auto-columns <br />grid-auto-rows</h4>
+        <p>Specifies the size of any auto-generated grid tracks.</p>
+        <pre>
+        .grid-auto-columns {
+            grid-template-columns: repeat(2, 60px);
+            grid-template-rows: repeat(2, 60px);
+            grid-auto-columns: 40px;
+            grid-auto-rows: 40px;
+        }
+        .item-aa {
+            background-color: blue;
+            grid-column: 3 / 4; /* start / end */
+            grid-row: 1 / 2;
+        }
+        .item-bb {
+            background-color: yellow;
+            grid-column: 3 / 4;
+            grid-row: 2 / 3;
+        }
+        .item-cc {
+            background-color: green;
+            grid-column: 1 / 2;
+            grid-row: 3 / 4;
+        }
+        .item-dd {
+            background-color: red;
+            grid-column: 3 / 4;
+            grid-row: 3 / 4;
+        }
+        .item-ee {
+            background-color: aqua;
+            grid-column: 2 / 3;
+            grid-row: 3 / 4;
+        }
+        </pre>
+        <span class="container-label">grid-auto-columns, grid-auto-rows</span>
+        <div class="container grid-auto-columns">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item item-aa">5</div>
+            <div class="item item-bb">6</div>
+            <div class="item item-cc">7</div>
+            <div class="item item-dd">8</div>
+            <div class="item item-ee">9</div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <h4>grid-auto-flow</h4>
+        <p>If you have grid items that you don’t explicitly place on the grid, the auto-placement algorithm kicks in to automatically place the items. This property controls how the auto-placement algorithm works.</p>
+        <pre>
+        .container {
+            grid-auto-flow: row | column | row dense | column dense;
+        }
+        </pre>
+        <span class="container-label">row</span>
+        <div class="container grid-auto-flow-row">
+            <div class="item item-a1">1</div>
+            <div class="item item-b1">2</div>
+            <div class="item item-c1">3</div>
+            <div class="item item-d1">4</div>
+            <div class="item item-e1">5</div>
+        </div>
+
+        <span class="container-label">column</span>
+        <div class="container grid-auto-flow-column">
+            <div class="item item-a1">1</div>
+            <div class="item item-b1">2</div>
+            <div class="item item-c1">3</div>
+            <div class="item item-d1">4</div>
+            <div class="item item-e1">5</div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <h4>grid</h4>
+        <p>A shorthand for setting all of the following properties in a single declaration: <i>grid-template-rows</i>, <i>grid-template-columns</i>, <i>grid-template-areas</i>, <i>grid-auto-rows</i>, <i>grid-auto-columns</i>, and <i>grid-auto-flow</i></p>
+    </div>
+
+    <div class="wrapper">
+        <h4>justify-self <span class="default">(stretch id default)</span></h4>
+        <p>Aligns a grid item inside a cell along the inline (row) axis.</p>
+        <pre>
+        .item {
+            justify-self: start | end | center | stretch;
+        }
+        </pre>
+        <div class="container justify-self-container">
+            <div class="item justify-self-start">start</div>
+            <div class="item justify-self-end">end</div>
+            <div class="item justify-self-center">center</div>
+            <div class="item justify-self-stretch">stretch</div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <h4>align-self <span class="default">(stretch id default)</span></h4>
+        <p>Aligns a grid item inside a cell along the block (column) axis.</p>
+        <pre>
+        .item {
+            align-self: start | end | center | stretch;
+        }
+        </pre>
+        <div class="container align-self-container">
+            <div class="item align-self-start">start</div>
+            <div class="item align-self-end">end</div>
+            <div class="item align-self-center">center</div>
+            <div class="item align-self-stretch">stretch</div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <h4>place-self <span class="default">auto is default</span></h4>
+        <p><i>place-self</i> sets both the <i>align-self</i> and <i>justify-self</i> properties in a single declaration.</p>
+        <pre>
+        .item-a {
+            place-self: align-self / justify-self;
+        }
+        </pre>
+        <div class="container">
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <h4>Sizing Functions</h4>
+        <p>The <b>fit-content()</b> function uses the space available, but never less than min-content and never more than max-content.</p>
+        <p>The <b>minmax()</b> function does exactly what it seems like: it sets a minimum and maximum value for what the length is able to be. This is useful for in combination with relative units. Like you may want a column to be only able to shrink so far.</p>
+        <pre>
+        grid-template-columns: minmax(100px, 1fr) 3fr;
+        </pre>
+    </div>
+
+    <div class="wrapper">
+        <h4>The repeat() Function</h4>
+        <p></p>
+        <pre>
+        grid-template-columns:
+            1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+
+        /* easier: */
+        grid-template-columns: repeat(8, 1fr);
+
+        /* especially when: */
+        grid-template-columns: repeat(8, minmax(10px, 1fr));
+        </pre>
+        <ul>
+            <li><i>auto-fill:</i> Fit as many possible columns as possible on a row, even if they are empty.</li>
+            <li><i>auto-fit:</i> Fit whatever columns there are into the space. Prefer expanding columns to fill space rather than empty columns.</li>
+        </ul>
+        <pre>
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        </pre>
+    </div>
+
+    <div class="wrapper">
+        <h4>Masonry <a href="https://css-tricks.com/snippets/css/complete-guide-grid/#aa-masonry">Link</a></h4>
+    </div>
+
+    <div class="wrapper">
+        <h4>Subgrid <a href="https://css-tricks.com/snippets/css/complete-guide-grid/#aa-subgrid">Link</a></h4>
+    </div>
+
+</body>
+</html>
